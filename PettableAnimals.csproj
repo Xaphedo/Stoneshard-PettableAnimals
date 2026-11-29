@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- For IDE editing and build verification only: StoneForge compiles this folder's .cs files directly when the game starts. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- No implicit usings: StoneForge compiles the .cs files verbatim. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == '' and '$(STONESHARD_DIR)' != '' and Exists('$(STONESHARD_DIR)\dotnet\StoneForge.API.dll')">$(STONESHARD_DIR)\dotnet</StoneForgeSdkDir>
+    <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\dotnet\StoneForge.API.dll')">$(MSBuildThisFileDirectory)..\..\dotnet</StoneForgeSdkDir>
+    <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\references\StoneForge\StoneForge.API\bin\Debug\net10.0\StoneForge.API.dll')">$(MSBuildThisFileDirectory)..\..\references\StoneForge\StoneForge.API\bin\Debug\net10.0</StoneForgeSdkDir>
+    <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\references\StoneForge\StoneForge.API\bin\Debug\net10.0\StoneForge.API.dll')">$(MSBuildThisFileDirectory)..\references\StoneForge\StoneForge.API\bin\Debug\net10.0</StoneForgeSdkDir>
+    <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == ''">$(MSBuildThisFileDirectory)..\..\dotnet</StoneForgeSdkDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="StoneForge.API">
+      <HintPath>$(StoneForgeSdkDir)\StoneForge.API.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateStoneForgeSdk" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(StoneForgeSdkDir)\StoneForge.API.dll')" Text="Install StoneForge and set STONESHARD_DIR to the game folder, or pass -p:StoneForgeSdkDir=path-to-its-dotnet-folder." />
+  </Target>
+
+</Project>

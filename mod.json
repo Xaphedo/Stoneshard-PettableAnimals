@@ -1,0 +1,8 @@
+{
+  "id": "pettableanimals",
+  "name": "Pettable Animals",
+  "version": "2.0.0.0",
+  "author": "Xaphedo",
+  "description": "Right-click friendly animals to pet them and gain a small daily Situational Morale and Lifestyle Sanity boost.",
+  "stoneforge": "latest"
+}
