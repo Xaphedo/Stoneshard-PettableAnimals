@@ -1,0 +1,14 @@
+event_inherited();
+btnWidth = 220;
+btnHeight = 20;
+image_xscale = btnWidth;
+image_yscale = btnHeight;
+scr_guiSizeUpdate(id, btnWidth, btnHeight);
+drawSprite = false;
+drawText = false;
+text = ds_map_find_value_ext(global.color_hovers_text, "pean_setting_reload_label", "Reload animals.json");
+hoverID = -4;
+hoverPlacementsArray = [0, 1, 0, 0];
+simpleHoverColor = make_colour_rgb(149, 121, 106);
+simpleHoverText = ds_map_find_value_ext(global.color_hovers_text, "pean_setting_reload_tooltip", "");
+statusInst = noone;

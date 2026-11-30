@@ -1,0 +1,10 @@
+Place custom .ogg sound files in this folder!
+
+- Any .ogg file you add here can be referenced by filename in:
+    mods\PettableAnimals\Config\animals.json
+- Any .ogg file with the same name as a built-in sound (for example,
+  snd_catpurr_short_1.ogg) will automatically override the built-in sound.
+- After adding or replacing files, click "Reload animals.json" in
+  Settings -> MODS -> Pettable Animals (or restart Stoneshard).
+
+See readme.txt for full instructions.

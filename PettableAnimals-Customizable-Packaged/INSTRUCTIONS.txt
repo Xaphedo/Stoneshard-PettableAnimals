@@ -1,0 +1,142 @@
+======================================================================
+  Pettable Animals v2.0.0.0 — ModShardLauncher Enhanced (Customizable Version)
+  By Xaphedo
+======================================================================
+
+WHAT IS THIS VERSION?
+---------------------
+This package includes everything in the standard MSLE version (PettableAnimals.sml),
+PLUS an optional "mods" folder that lets you:
+  1. Customize which animals can be petted (including animals from other mods!)
+  2. Change which sounds each animal plays
+  3. Add your own custom .ogg sound files or replace the built-in ones
+
+All existing petting sounds are already built into PettableAnimals.sml,
+so everything works right away even if you leave Assets\Sounds empty
+
+
+======================================================================
+STEP 1: INSTALL THE MOD (.sml)
+======================================================================
+1. Copy "PettableAnimals.sml" into your ModShardLauncher Enhanced "Mods" folder.
+2. Open ModShardLauncher Enhanced (MSLE), load your vanilla Stoneshard
+   data.win, check "Enable" next to "Pettable Animals", and patch/save.
+
+
+======================================================================
+STEP 2: INSTALL THE CUSTOM CONFIG & SOUNDS FOLDER
+======================================================================
+1. Copy the "mods" folder from this zip directly into your main Stoneshard
+   game folder (the same folder that contains "StoneShard.exe").
+
+   On Steam, this is usually:
+     C:\Program Files (x86)\Steam\steamapps\common\Stoneshard\
+
+   When done, the paths should look like this:
+     Stoneshard\
+     ├── StoneShard.exe
+     └── mods\
+         └── PettableAnimals\
+             ├── Config\
+             │   └── animals.json
+             └── Assets\
+                 └── Sounds\
+
+
+======================================================================
+HOW TO CHANGE IN-GAME SETTINGS
+======================================================================
+In Stoneshard, open:  Settings -> MODS -> Pettable Animals
+
+Here you can adjust:
+  - Situational Morale boost (0% to +30%, default +5%)
+  - Lifestyle Sanity boost (0% to +30%, default +3%)
+  - Boost cooldown in in-game hours (0h to 48h, default 20h)
+  - Pettable ambient animals (stable horses, frogs, crabs, butterflies)
+  - Reload animals.json button: re-reads your animals.json and custom
+    .ogg sounds immediately WITHOUT restarting the game.
+
+
+======================================================================
+HOW TO EDIT animals.json (OPTIONAL)
+======================================================================
+Open "mods\PettableAnimals\Config\animals.json" with Notepad (or any text
+editor). Each animal entry looks like this:
+
+    {
+      "object": "o_cat_sleep",
+      "includeChildren": true,
+      "requireNeutral": true,
+      "isAmbientProp": false,
+      "nameKey": "pean_animal_cat",
+      "sounds": [
+        "Audio/snd_catpurr_short_1.ogg",
+        "Audio/snd_catmeow_short_1.ogg"
+      ]
+    }
+
+What each line means:
+  - "object"          : The internal Stoneshard object name of the animal
+                        (or of an animal added by another mod).
+  - "includeChildren" : true = also applies to variants/subtypes of that animal.
+  - "requireNeutral"  : true = only friendly/neutral animals can be petted
+                        (hostile ones cannot). Set to false to allow any.
+  - "isAmbientProp"   : true = for decorative animals without a normal
+                        right-click menu (like stable horses, frogs, crabs,
+                        butterflies). Keep false for normal NPCs/creatures.
+  - "nameKey"         : Fallback label if the animal has no in-game name
+                        (e.g. "pean_animal_cat", "pean_animal_dog",
+                        "pean_animal_horse", or "pean_animal_generic").
+  - "sounds"          : List of sound files to pick from randomly when petted.
+                        Can be a vanilla game sound name (like "snd_cow_1")
+                        OR a custom .ogg filename (like "my_bark.ogg").
+
+After saving changes to animals.json:
+  - Either restart Stoneshard, OR apply your changes live by clicking 
+    "Reload animals.json" in Settings -> MODS -> Pettable Animals
+
+Worried about breaking the file?
+  If you accidentally make a typo in animals.json, the game will NOT crash.
+  The mod safely falls back to the built-in default animal list, and the
+  status line under the Reload button will say "(default)" instead of
+  "(animals.json)" so you can tell that something is wrong.
+
+
+======================================================================
+HOW TO ADD OR REPLACE CUSTOM SOUNDS (OPTIONAL)
+======================================================================
+Place any ".ogg" audio files inside:
+  Stoneshard\mods\PettableAnimals\Assets\Sounds\
+
+Audio files must be in .ogg format. Their volume automatically follows
+Stoneshard's in-game Master and SFX volume sliders.
+
+It's better to use short, 1-5 seconds sounds. 
+
+Two ways to use custom sounds:
+  A) Add a brand-new sound:
+     1. Drop your file (for example: "my_cat.ogg") into Assets\Sounds\.
+     2. Add "my_cat.ogg" to the "sounds" list of an animal in animals.json.
+     3. Click "Reload animals.json" in Settings -> MODS.
+
+  B) Replace a built-in sound without editing animals.json:
+     Drop an .ogg file into Assets\Sounds\ using one of the built-in names:
+       snd_genericpet_short.ogg
+       snd_catmeow_short_1.ogg       snd_catmeow_short_2.ogg
+       snd_catpurr_short_1.ogg       snd_catpurr_short_2.ogg
+       snd_chickencluck_short_1.ogg  snd_chickencluck_short_2.ogg  snd_chickencluck_short_3.ogg
+       snd_horsesnort_short_1.ogg    snd_horsesnort_short_2.ogg    snd_horsesnort_short_3.ogg
+       snd_piggrunt_short_1.ogg      snd_piggrunt_short_2.ogg      snd_piggrunt_short_3.ogg
+       snd_sheepbleat_short_1.ogg    snd_sheepbleat_short_2.ogg    snd_sheepbleat_short_3.ogg
+
+     Any file placed in Assets\Sounds\ automatically takes priority over
+     the built-in sound of the same name!
+
+
+======================================================================
+UNINSTALLING SAFELY
+======================================================================
+This mod never saves custom objects or buffs into your save file.
+To uninstall, simply uncheck Pettable Animals in MSLE and re-patch from your
+vanilla data.win (and optionally delete the mods\PettableAnimals folder).
+Your existing saves will continue to load cleanly without issues.
